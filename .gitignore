@@ -16,10 +16,5 @@ Sertifikat/
 /public/images/projects/healthmii.webp
 /public/images/projects/konekzy.webp
 /public/images/projects/logos/i2c.webp
-/public/certificates/*
-!/public/certificates/blended-learning-copyright-2019.webp
-!/public/certificates/blended-learning-copyright-2019.pdf
-!/public/certificates/deans-list-2019.webp
-!/public/certificates/best-final-project-2018.webp
-!/public/certificates/best-final-project-2018.pdf
-!/public/certificates/redhat-rh124-2019.webp
+/public/certificates/
+/public/cv/ariyanto-sani-cv.pdf

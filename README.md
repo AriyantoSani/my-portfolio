@@ -31,7 +31,7 @@ Build menghasilkan rute statis untuk Home, About, Experience, Projects, Skills, 
 - `tailwind.config.ts` dan `app/globals.css`: design token light/dark yang terinspirasi dari `https://kentcdodds.com`—font system, palet putih/hitam/abu-abu, tombol utama hitam dengan tombol sekunder outline, spacing luas, dan tanpa gradient atau bayangan kartu yang berlebihan. Konten portfolio tetap ditulis sendiri.
 - `components/ScrollAnimations.tsx`, `app/loading.tsx`, dan `components/LocalizedImage.tsx`: fade-in saat scroll, skeleton/shimmer loading, serta micro-interaction pada tombol, menu, dan formulir. Animasi tetap menghormati `prefers-reduced-motion` dan konten tetap terlihat tanpa JavaScript.
 
-Nomor HP, alamat lengkap, dan tanggal lahir sengaja tidak ditampilkan. CV di `public/cv/ariyanto-sani-cv.pdf` juga sudah dibersihkan dari data tersebut.
+Nomor HP, alamat lengkap, dan tanggal lahir sengaja tidak ditampilkan di UI. Download CV memakai salinan exact `Ari Resume.pdf` (PDF 1) di `public/cv/Ari Resume.pdf`; isi PDF dipertahankan apa adanya.
 
 ## Sumber konten dan placeholder
 
@@ -44,7 +44,7 @@ Nomor HP, alamat lengkap, dan tanggal lahir sengaja tidak ditampilkan. CV di `pu
 - Project i2C menggunakan judul **i2C Studio**, slug `i2c-studio`, dan peran **Web Developer (Part Time)**. URL `/projects/i2c-assessment` dialihkan ke URL baru. Logo i2C tidak dipakai pada kartu; ilustrasi placeholder dari `project.image` tetap digunakan.
 - Status active/closed tetap tersimpan di data, tetapi badge Active/Closed dihapus dari kartu dan detail project. Tautan App Store/Play Store tetap dapat ditampilkan.
 - Domain default `https://ariyantosani.dev` dipakai untuk sitemap/OG. Setel `NEXT_PUBLIC_SITE_URL` ke custom domain production.
-- Data empat sertifikat terpilih tetap tersimpan: Student Activity In Blended Learning — Copyright Registration, Dean’s List — Odd Semester 2018/2019, Best Final Project — Odd Semester 2017/2018, dan Red Hat Enterprise Linux System Administration I (RH124). Aset dipublikasikan di `public/certificates`; halaman `/sertifikat` disembunyikan sementara dan folder `Sertifikat` tidak diubah.
+- Data empat sertifikat terpilih tetap tersimpan: Student Activity In Blended Learning — Copyright Registration, Dean’s List — Odd Semester 2018/2019, Best Final Project — Odd Semester 2017/2018, dan Red Hat Enterprise Linux System Administration I (RH124). Aset di `public/certificates` dan folder `Sertifikat` dikecualikan dari tracking Git pada commit ini dan dari artifact Pages; file lokal tetap dipertahankan. Halaman `/sertifikat` tetap disembunyikan dan mengembalikan 404.
 - Status ketersediaan dapat disesuaikan di `data/profile.ts`.
 
 ## Lokalisasi
@@ -68,7 +68,7 @@ Website kemudian tersedia di:
 https://ariyantosani.github.io/my-portfolio/
 ```
 
-URL `https://github.com/AriyantoSani/my-portfolio/index.html` hanya menampilkan source di GitHub, bukan website yang dirender. Workflow memakai output resmi `configure-pages` untuk `PAGES_BASE_PATH`, `NEXT_PUBLIC_BASE_PATH`, dan `NEXT_PUBLIC_SITE_URL`. Build lokal tetap memakai mode Next.js biasa; static export hanya aktif ketika `STATIC_EXPORT=true`. Artifact Pages juga menghapus `out/sertifikat` agar route yang disembunyikan benar-benar mengembalikan 404 dan menambahkan `.nojekyll` untuk aset `_next`.
+URL `https://github.com/AriyantoSani/my-portfolio/index.html` hanya menampilkan source di GitHub, bukan website yang dirender. Workflow memakai output resmi `configure-pages` untuk `PAGES_BASE_PATH`, `NEXT_PUBLIC_BASE_PATH`, dan `NEXT_PUBLIC_SITE_URL`. Build lokal tetap memakai mode Next.js biasa; static export hanya aktif ketika `STATIC_EXPORT=true`. Artifact Pages juga menghapus `out/sertifikat`, `out/certificates`, dan CV lama agar route/aset yang belum di-upload tidak ikut dideploy, lalu menambahkan `.nojekyll` untuk aset `_next`.
 
 ## Vercel
 

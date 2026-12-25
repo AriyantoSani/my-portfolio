@@ -15,6 +15,6 @@ export const profile: Profile = {
   linkedInUrl: "https://www.linkedin.com/in/ariyantosani",
   githubUrl: "https://github.com/AriyantoSani",
   availability: "Terbuka untuk diskusi peluang software development, mobile, web, dan full-stack, termasuk teknologi dan bahasa pemrograman baru.",
-  cvUrl: "/cv/ariyanto-sani-cv.pdf",
+  cvUrl: "/cv/Ari Resume.pdf",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ariyantosani.dev",
 };
