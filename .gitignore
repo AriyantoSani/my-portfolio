@@ -1,0 +1,25 @@
+node_modules
+.next
+out
+.DS_Store
+*.log
+*.tsbuildinfo
+.env*.local
+vercel-file-ref
+Sertifikat/
+/Ari Resume.pdf
+/Ariyanto Sani Portfolio (1).pdf
+/public/cv/ariyanto-sani-cv.txt
+/public/images/profile-placeholder.webp
+/public/images/projects/amarbank.webp
+/public/images/projects/growin.webp
+/public/images/projects/healthmii.webp
+/public/images/projects/konekzy.webp
+/public/images/projects/logos/i2c.webp
+/public/certificates/*
+!/public/certificates/blended-learning-copyright-2019.webp
+!/public/certificates/blended-learning-copyright-2019.pdf
+!/public/certificates/deans-list-2019.webp
+!/public/certificates/best-final-project-2018.webp
+!/public/certificates/best-final-project-2018.pdf
+!/public/certificates/redhat-rh124-2019.webp
