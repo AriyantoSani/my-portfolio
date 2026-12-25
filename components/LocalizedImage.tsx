@@ -2,6 +2,7 @@
 
 import Image, { type ImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { withBasePath } from "@/lib/site";
 import { useLocale } from "./LocaleProvider";
 
 type LocalizedImageProps = Omit<ImageProps, "alt"> & {
@@ -34,7 +35,7 @@ export function LocalizedImage({
       <Image
         {...props}
         ref={imageRef}
-        src={src}
+        src={typeof src === "string" ? withBasePath(src) : src}
         fill={fill}
         alt={locale === "id" ? idAlt : enAlt}
         className={`${className ?? ""} ${loaded ? "image-loaded" : ""}`}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { withBasePath } from "@/lib/site";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 
@@ -38,9 +39,9 @@ export function Button({
 }: ButtonProps) {
   const classes = buttonStyles(variant, className);
 
-  if (href?.startsWith("http")) {
+  if (href?.startsWith("http") || (href && download)) {
     return (
-      <a href={href} className={classes} target={target} rel={rel} download={download}>
+      <a href={download && href ? withBasePath(href) : href} className={classes} target={target} rel={rel} download={download}>
         {children}
       </a>
     );

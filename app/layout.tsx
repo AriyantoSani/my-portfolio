@@ -9,7 +9,10 @@ import { PersonJsonLd } from "@/components/PersonJsonLd";
 import { ScrollAnimations } from "@/components/ScrollAnimations";
 import { englishProfile } from "@/data/english";
 import { profile } from "@/data/profile";
+import { withBasePath } from "@/lib/site";
 import "./globals.css";
+
+const ogImage = withBasePath("/og-image.webp");
 
 const themeScript = `
   (function () {
@@ -24,7 +27,7 @@ const themeScript = `
 `;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.siteUrl),
+  metadataBase: new URL(profile.siteUrl).origin,
   title: {
     default: `${profile.name} — ${englishProfile.role}`,
     template: `%s — ${profile.name}`,
@@ -36,15 +39,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: profile.name,
-    images: [{ url: "/og-image.webp", width: 1200, height: 630, alt: `${profile.name} — ${englishProfile.role}` }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: `${profile.name} — ${englishProfile.role}` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${profile.name} — ${englishProfile.role}`,
     description: englishProfile.summary,
-    images: ["/og-image.webp"],
+    images: [ogImage],
   },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: withBasePath("/favicon.svg") },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

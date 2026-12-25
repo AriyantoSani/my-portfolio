@@ -58,9 +58,21 @@ Nomor HP, alamat lengkap, dan tanggal lahir sengaja tidak ditampilkan. CV di `pu
 
 Form kontak memakai FormSubmit AJAX dengan validasi, honeypot, minimum fill time, dan state loading/success/error. FormSubmit mungkin memerlukan aktivasi pertama ke alamat email. Analytics memakai Plausible tanpa cookie; domain diambil dari `NEXT_PUBLIC_SITE_URL`.
 
-## Deploy
+## GitHub Pages
 
-Deploy folder ini ke Vercel. Tambahkan environment variable:
+Workflow `.github/workflows/deploy.yml` menyiapkan static export Next.js dan deploy folder `out` setiap kali ada push ke `main`. Tidak diperlukan hosting terpisah. Buka **Settings → Pages → Build and deployment → Source** dan pilih **GitHub Actions** jika belum aktif.
+
+Website kemudian tersedia di:
+
+```text
+https://ariyantosani.github.io/my-portfolio/
+```
+
+URL `https://github.com/AriyantoSani/my-portfolio/index.html` hanya menampilkan source di GitHub, bukan website yang dirender. Workflow memakai output resmi `configure-pages` untuk `PAGES_BASE_PATH`, `NEXT_PUBLIC_BASE_PATH`, dan `NEXT_PUBLIC_SITE_URL`. Build lokal tetap memakai mode Next.js biasa; static export hanya aktif ketika `STATIC_EXPORT=true`. Artifact Pages juga menghapus `out/sertifikat` agar route yang disembunyikan benar-benar mengembalikan 404 dan menambahkan `.nojekyll` untuk aset `_next`.
+
+## Vercel
+
+Deploy folder ini ke Vercel jika tetap ingin menggunakan custom domain. Tambahkan environment variable:
 
 ```text
 NEXT_PUBLIC_SITE_URL=https://domain-anda.example
